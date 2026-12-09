@@ -2,10 +2,10 @@
    Zolang hier "PLAK_HIER" staat, draait alles in DEMO-modus op dit toestel. */
 window.PHT_CONFIG = {
   firebase: {
-    apiKey: "PLAK_HIER",
-    authDomain: "PLAK_HIER",
-    projectId: "PLAK_HIER",
-    appId: "PLAK_HIER"
+    apiKey: "AIzaSyCAhhYE2_FgRKdlIpHkp1yoaKNTmUnv_G4",
+    authDomain: "paashaastornooi-104a6.firebaseapp.com",
+    projectId: "paashaastornooi-104a6",
+    appId: "paashaastornooi-104a6.firebasestorage.app"
   },
   record: 500,
   /* Startgegevens (ploegen, wedstrijden, krant). Wat je in het beheerscherm aanpast, staat online en gaat hierboven. */
