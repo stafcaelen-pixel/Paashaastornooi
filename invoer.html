@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beheer · Paashaastornooi</title>
+<style>
+:root{color-scheme:dark;--bg:#151a4a;--card:#1d2366;--ink:#fff;--mut:#b4bbf0;--acc:#f77f1c;--dk:#0d1033;--line:rgba(255,255,255,.18)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+#top{display:flex;align-items:center;gap:10px;padding:8px 16px;background:var(--dk);border-bottom:2px solid var(--acc);flex-wrap:wrap}#top b{font-size:1.05rem}
+#tabs{display:flex;gap:6px;flex:1}#tabs button{padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--mut);font-weight:600}#tabs button.on{background:var(--acc);color:var(--dk);border-color:var(--acc)}
+.chip{font-size:.8rem;padding:3px 10px;border-radius:999px;background:var(--card)}.chip.w{background:#8a5a00}.chip.e{background:#8a1f1f}
+.sm{padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.pri{background:var(--acc);color:var(--dk);border:none;font-weight:800;border-radius:10px;padding:12px 18px}
+input,select,textarea{background:var(--dk);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}textarea{width:100%;min-height:90px}
+#login{max-width:360px;margin:8vh auto;padding:20px;background:var(--card);border-radius:14px;display:none}#login input{width:100%;padding:12px;margin:6px 0}
+.pg{display:none;padding:16px;max-width:1300px;margin:0 auto}.pg.on{display:block}
+#pin.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,1fr);gap:16px;align-items:start}
+#q{width:100%;padding:12px;margin-bottom:8px}#list{max-height:calc(100vh - 160px);overflow:auto;display:flex;flex-direction:column;gap:6px;padding-right:4px}
+.t{display:flex;align-items:center;justify-content:space-between;min-height:50px;border-radius:10px;border:3px solid transparent;padding:6px 14px;text-align:left;font-weight:600;font-size:1.02rem}.t span{font-weight:700}.t.on{border-color:#fff;box-shadow:0 0 0 3px var(--dk)}
+#side{position:sticky;top:12px}#ban{border-radius:14px;padding:14px 16px;min-height:96px;display:flex;flex-direction:column;justify-content:center}#ban small{opacity:.9}#bn{font-size:1.7rem;font-weight:700;line-height:1.1}
+#pend{width:100%;font-size:2.4rem;font-weight:700;text-align:center;padding:8px;border-radius:12px;border:2px solid var(--line);margin:10px 0}
+.row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.row button{min-height:56px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.3rem;font-weight:700}.row button.m{background:#5a1f2e}.row button.p{background:#1f4a3a}
+#save{width:100%;margin-top:10px;min-height:68px;font-size:1.2rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.two button{min-height:46px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink)}
+label.f{display:flex;gap:8px;align-items:center;margin:10px 0}#msg{min-height:1.4em;color:var(--mut);margin:6px 0}#log{font-size:.9rem;color:var(--mut)}#log div{padding:5px 0;border-top:1px solid var(--line);display:flex;gap:8px}#log b{color:var(--ink)}
+.chips{display:flex;gap:6px;margin-bottom:12px}.chips button{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}.chips button.on{background:var(--acc);color:var(--dk);border-color:var(--acc)}
+h3{margin:20px 0 6px;color:var(--acc)}.slot{margin:14px 0 4px;font-weight:700;color:var(--acc)}
+.mr{display:grid;grid-template-columns:60px 90px minmax(0,1fr) 54px 14px 54px minmax(0,1fr) 120px 24px;gap:6px;align-items:center;padding:6px 8px;background:var(--card);border-radius:10px;margin:4px 0;font-size:.95rem}.mr select{width:100%}.mr input{width:100%;text-align:center}.mr .r{font-size:.78rem;color:var(--mut)}.mr .ok{color:#8be28b}
+.lb{grid-column:1/-1;font-size:.78rem;color:var(--mut)}
+table{border-collapse:collapse;width:100%}td,th{padding:5px 6px;text-align:center;border-top:1px solid var(--line)}th{color:var(--mut);font-size:.8rem}td:nth-child(2){text-align:left}
+.card{background:var(--card);border-radius:12px;padding:12px;margin:10px 0}.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.fl{display:block;font-size:.85rem;color:var(--mut);margin:8px 0 3px}.fl+input,.fl+select{width:100%}
+#pl table input[type=text]{width:100%}
+@media(max-width:900px){#pin.on{grid-template-columns:1fr}.mr{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<div id="top"><b>Beheer</b><div id="tabs" style="display:none"><button data-t="pin" class="on">Pinten</button><button data-t="wed">Wedstrijden</button><button data-t="pl">Ploegen</button><button data-t="kr">Krant</button></div><span class="chip" id="st">…</span><span id="who" class="chip" style="display:none"></span><button class="sm" id="out" style="display:none">Uitloggen</button></div>
+<div id="login"><h2 style="margin-top:0">Inloggen</h2><input id="em" type="email" placeholder="e-mailadres" autocomplete="username"><input id="pw" type="password" placeholder="wachtwoord" autocomplete="current-password"><button id="go" class="pri" style="width:100%;margin-top:8px">Inloggen</button><p id="err" style="color:#ff9a9a"></p></div>
+
+<div class="pg on" id="pin"><section><input id="q" placeholder="Zoek ploeg…" autocomplete="off"><div id="list"></div></section>
+<section id="side"><div id="ban"><small id="bl">Kies eerst een ploeg</small><div id="bn"></div></div>
+<input id="pend" type="number" step="1" value="0" inputmode="numeric" aria-label="Aantal pinten">
+<div class="row"><button class="m" data-n="-5">-5</button><button class="m" data-n="-1">-1</button><button class="p" data-n="1">+1</button><button class="p" data-n="5">+5</button><button class="p" data-n="10">+10</button></div>
+<button id="save" class="pri">Opslaan</button><div class="two"><button id="clr">Aantal wissen</button><button id="undo">Laatste invoer ongedaan maken</button></div>
+<label class="f"><input type="checkbox" id="fast"> Snelle modus: knoppen slaan meteen op</label><div id="msg"></div><div id="log"></div>
+<button class="sm" id="rst" style="margin-top:14px">Stand op nul zetten…</button></section></div>
+
+<div class="pg" id="wed"><div class="chips" id="wd"></div><div id="wl"></div><h3>Tussenstand per poule</h3><div id="ws" class="g2"></div></div>
+
+<div class="pg" id="pl"><p style="color:var(--mut)">Pas ploegen aan, voeg ploegen toe en deel ze in poules in. De pinten blijven bij een ploeg staan, ook als je de naam verandert. Vergeet niet op <b>Opslaan</b> te drukken.</p>
+<table id="pt"><thead><tr><th style="text-align:left">Ploeg</th><th>Zuipbeker</th><th>Voetbal</th><th>Poule</th><th>Volleybal</th><th>Poule</th><th></th></tr></thead><tbody></tbody></table>
+<p><button class="sm" id="padd">+ Ploeg toevoegen</button> <button class="pri" id="psave">Ploegen opslaan</button> <span id="pm" class="chip" style="display:none"></span></p></div>
+
+<div class="pg" id="kr"><div class="chips" id="kd"></div><div id="kf"></div></div>
+
+<script src="config.js"></script><script src="store.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},D=PHT.merge({}),stand={},sel='',day=1,kday=1,tab='pin';
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function col(s,l,sa){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return 'hsl('+h+','+sa+'%,'+l+'%)'}
+function msg(t){$('msg').textContent=t}
+function byName(a,b){return a.n.toLowerCase()<b.n.toLowerCase()?-1:1}
+function T(id){return D.teams.filter(function(t){return t.id===id})[0]}
+/* ---- tabs ---- */
+function show(t){tab=t;document.querySelectorAll('.pg').forEach(function(p){p.classList.toggle('on',p.id===t)});document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});if(t==='wed')wed();if(t==='pl')pteams();if(t==='kr')krant()}
+document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){show(b.dataset.t)}});
+/* ---- pinten ---- */
+function list(){var q=$('q').value.trim().toLowerCase(),g=$('list');g.textContent='';
+  D.teams.filter(function(t){return t.bier&&(!q||t.n.toLowerCase().indexOf(q)>=0)}).sort(byName).forEach(function(t){var b=document.createElement('button');b.className='t'+(t.id===sel?' on':'');b.style.background=col(t.id,86,70);b.style.color=col(t.id,16,60);
+    b.appendChild(document.createTextNode(t.n));var s=document.createElement('span');s.textContent=(stand[t.id]||0);b.appendChild(s);b.onclick=function(){sel=t.id;$('pend').value=0;ban();list();msg('')};g.appendChild(b)})}
+function ban(){var b=$('ban'),t=T(sel);if(!t){b.style.background='var(--card)';$('bl').textContent='Kies eerst een ploeg';$('bn').textContent='';return}
+  var n=+$('pend').value||0;b.style.background=col(sel,42,65);$('bl').textContent=n?'Opslaan voor':'Je tikt nu voor';$('bn').textContent=t.n+(n?'  '+(n>0?'+':'')+n:'');$('save').textContent=n?'Opslaan: '+(n>0?'+':'')+n+' voor '+t.n:'Opslaan'}
+function save(){var t=T(sel);if(!t){msg('Kies eerst een ploeg.');return}var n=Math.round(+$('pend').value||0),cur=stand[sel]||0;
+  if(!n){msg('Geef eerst een aantal in.');return}if(cur+n<0){n=-cur;if(!n){msg('Deze ploeg staat al op 0.');return}}
+  PHT.add(sel,n,t.n).catch(function(e){msg('Niet opgeslagen: '+(e&&e.code==='permission-denied'?'je hebt hier geen toegang toe.':'er ging iets mis.'))});
+  msg('Opgeslagen: '+(n>0?'+':'')+n+' voor '+t.n);$('pend').value=0;ban()}
+function bump(n){if(!T(sel)){msg('Kies eerst een ploeg.');return}if($('fast').checked){$('pend').value=n;save()}else{$('pend').value=(Math.round(+$('pend').value||0))+n;ban()}}
+document.querySelectorAll('.row button').forEach(function(b){b.onclick=function(){bump(+b.dataset.n)}});
+$('save').onclick=save;$('pend').oninput=ban;$('pend').onkeydown=function(e){if(e.key==='Enter')save();if(e.key==='Escape'){$('pend').value=0;ban()}};
+$('clr').onclick=function(){$('pend').value=0;ban()};$('q').oninput=list;
+$('undo').onclick=function(){PHT.undoLast().then(function(e){msg(e?'Ongedaan gemaakt: '+(e.n>0?'+':'')+e.n+' voor '+e.name:'Niets om ongedaan te maken.')}).catch(function(){msg('Ongedaan maken is mislukt.')})};
+$('rst').onclick=function(){if(prompt('Alle ploegen terug op 0 zetten? Typ NUL om te bevestigen.')==='NUL'){PHT.reset().then(function(){msg('Stand staat weer op nul.')})}};
+function online(m){var s=$('st');if(!navigator.onLine||(m&&m.error)){s.textContent='Geen internet';s.className='chip e'}else if(m&&m.pending){s.textContent='Wacht op opslaan…';s.className='chip w'}else{s.textContent=PHT.demo?'Demo-modus':'Verbonden';s.className='chip'}}
+PHT.onStand(function(d,m){online(m);if(d){stand=d.p||{};list()}},{broadcast:true});
+window.addEventListener('online',function(){online()});window.addEventListener('offline',function(){online({error:1})});
+PHT.onLog(function(l){var el=$('log');el.textContent='';l.forEach(function(x){var r=document.createElement('div'),t=x.t instanceof Date?x.t:new Date(x.t);
+  r.innerHTML='<span>'+('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2)+'</span><b></b><span></span>';r.children[1].textContent=x.name||'';
+  r.children[2].textContent=(x.n>0?'+':'')+x.n+(x.undo?' (ongedaan)':'')+(x.undone&&!x.undo?' (teruggedraaid)':'');if(x.undone)r.style.opacity=.55;el.appendChild(r)})});
+/* ---- wedstrijden ---- */
+var DN=['Zaterdag','Zondag','Maandag'];
+function opts(m,k){var sp=m.sp==='Volleybal'?'b':'v',cur=m[k==='a'?'ia':'ib'];return '<option value="">—</option>'+D.teams.filter(function(t){return t[sp]||t.id===cur}).sort(byName).map(function(t){return '<option value="'+t.id+'"'+(t.id===cur?' selected':'')+'>'+esc(t.n)+'</option>'}).join('')}
+function wed(){$('wd').innerHTML=[1,2,3].map(function(d){return '<button data-d="'+d+'" class="'+(d===day?'on':'')+'">'+DN[d-1]+'</button>'}).join('');
+  var ml=PHT.matchList(D),h='',last='';
+  ml.filter(function(m){return m.d===day}).forEach(function(m){if(m.t!==last){h+='<div class="slot">'+m.t+'</div>';last=m.t}
+    h+='<div class="mr" data-id="'+m.id+'"><b>'+m.t+'</b><span>'+(m.sp==='Volleybal'?'Volley':'Voetbal')+' P'+m.pl+'</span><select class="ja">'+opts(m,'a')+'</select><input class="na" type="number" min="0" value="'+(m.sa==null?'':m.sa)+'"><span>–</span><input class="nb" type="number" min="0" value="'+(m.sb==null?'':m.sb)+'"><select class="jb">'+opts(m,'b')+'</select><span class="r">Scheids: '+esc(m.r)+'</span><span class="ok"></span>'+(m.lbl?'<div class="lb">'+esc(m.lbl)+'</div>':'')+'</div>'});
+  $('wl').innerHTML=h||'<p>Geen wedstrijden.</p>';stands()}
+function stands(){$('ws').innerHTML=PHT.standings(PHT.poules(D),PHT.matchList(D)).map(function(p){return '<div class="card"><b>'+esc(p.n)+'</b><table><tr><th></th><th style="text-align:left">Ploeg</th><th>G</th><th>W</th><th>GL</th><th>V</th><th>+/-</th><th>Ptn</th></tr>'+p.rows.map(function(r,i){return '<tr><td>'+(i+1)+'</td><td>'+esc(r.n)+'</td><td>'+r.g+'</td><td>'+r.w+'</td><td>'+r.gl+'</td><td>'+r.v+'</td><td>'+(r.vo-r.te)+'</td><td><b>'+r.pt+'</b></td></tr>'}).join('')+'</table></div>'}).join('')}
+var wt={};
+function wsave(row){var id=row.dataset.id,n=function(c){var v=row.querySelector(c).value;return v===''?null:Math.max(0,Math.round(+v))};
+  var o={a:row.querySelector('.ja').value,b:row.querySelector('.jb').value,sa:n('.na'),sb:n('.nb')};var ok=row.querySelector('.ok');ok.textContent='…';
+  clearTimeout(wt[id]);wt[id]=setTimeout(function(){PHT.saveMatch(id,o).then(function(){ok.textContent='✓'}).catch(function(){ok.textContent='✗';msg('Opslaan mislukt')})},350)}
+$('wd').onclick=function(e){if(e.target.dataset.d){day=+e.target.dataset.d;wed()}};
+$('wl').addEventListener('change',function(e){var r=e.target.closest('.mr');if(r)wsave(r)});$('wl').addEventListener('input',function(e){if(e.target.type==='number'){var r=e.target.closest('.mr');if(r)wsave(r)}});
+/* ---- ploegen ---- */
+function sel2(v,arr){return '<select>'+arr.map(function(x){return '<option'+(x===v?' selected':'')+'>'+x+'</option>'}).join('')+'</select>'}
+var PV=['','A','B','C','D','E','F','G','H'],PB=['','1','2','3','4','5','6','7','8'];
+function prow(t){return '<tr data-id="'+t.id+'"><td><input type="text" class="tn" value="'+esc(t.n)+'"></td><td><input type="checkbox" class="tb"'+(t.bier?' checked':'')+'></td><td><input type="checkbox" class="tv"'+(t.v?' checked':'')+'></td><td>'+sel2(t.pv||'',PV).replace('<select','<select class="tpv"')+'</td><td><input type="checkbox" class="tbb"'+(t.b?' checked':'')+'></td><td>'+sel2(t.pb||'',PB).replace('<select','<select class="tpb"')+'</td><td><button class="sm del">✕</button></td></tr>'}
+function pteams(){$('pt').querySelector('tbody').innerHTML=D.teams.slice().sort(byName).map(prow).join('')}
+$('padd').onclick=function(){$('pt').querySelector('tbody').insertAdjacentHTML('beforeend',prow({id:'t'+Date.now().toString(36),n:'',bier:true,v:true,b:false,pv:'',pb:''}))};
+$('pt').onclick=function(e){if(e.target.classList.contains('del')){var r=e.target.closest('tr'),id=r.dataset.id,used=PHT.matchList(D).some(function(m){return m.ia===id||m.ib===id});
+  if(!used||confirm('Deze ploeg komt voor in wedstrijden. Toch verwijderen?'))r.remove()}};
+$('psave').onclick=function(){var arr=[];document.querySelectorAll('#pt tbody tr').forEach(function(r){var n=r.querySelector('.tn').value.trim();if(!n)return;
+  arr.push({id:r.dataset.id,n:n,bier:r.querySelector('.tb').checked,v:r.querySelector('.tv').checked,b:r.querySelector('.tbb').checked,pv:r.querySelector('.tpv').value,pb:r.querySelector('.tpb').value})});
+  var m=$('pm');m.style.display='';m.textContent='Opslaan…';PHT.saveTeams(arr).then(function(){D.teams=arr;m.textContent='Opgeslagen ✓'}).catch(function(){m.textContent='Opslaan mislukt'})};
+/* ---- krant ---- */
+function fld(id,label,v,ta){return '<label class="fl" for="'+id+'">'+label+'</label>'+(ta?'<textarea id="'+id+'">'+esc(v)+'</textarea>':'<input id="'+id+'" type="text" value="'+esc(v)+'">')}
+function art(p,a,v){a=a||{};return '<div class="card"><b>'+p[1]+'</b>'+fld(p[0]+'k','Titel',a.kop||'')+fld(p[0]+'t','Tekst (gebruik **naam** voor een geel gemarkeerde naam, een lege regel = nieuwe alinea)',a.tekst||'',1)+(v?fld(p[0]+'v','Verticale letters naast de tekst (bv. PHT)',a.vert||''):'')+'</div>'}
+function krant(){$('kd').innerHTML=[1,2,3].map(function(d){return '<button data-d="'+d+'" class="'+(d===kday?'on':'')+'">'+DN[d-1]+'</button>'}).join('');
+  var E=D.krant[kday]||{};E.weer=E.weer||{};E.main=E.main||[];E.bottom=E.bottom||[];
+  $('kf').innerHTML='<label class="f"><input type="checkbox" id="kleeg"'+(E.leeg?' checked':'')+'> Deze krant is nog niet verschenen</label><div class="g2"><div class="card"><b>Boven de krant</b>'+fld('kwt','Temperatuur (bv. 18°C)',E.weer.t||'')+fld('kwx','Weer in een zin',E.weer.x||'')+fld('kwet','Wetje van de dag',E.wet||'')+'</div>'+art(['k1','Hoofdartikel links'],E.main[0])+art(['k2','Hoofdartikel rechts'],E.main[1],1)+'<div class="card"><b>Kort nieuws</b><label class="fl" for="kkort">Eén bericht per regel</label><textarea id="kkort">'+esc((E.kort||[]).join('\n'))+'</textarea></div>'+art(['k3','Onderaan links'],E.bottom[0])+art(['k4','Onderaan rechts'],E.bottom[1])+'</div><p><button class="pri" id="ksave">Krant opslaan</button> <span id="km" class="chip" style="display:none"></span></p>';
+  $('ksave').onclick=ksave}
+function ksave(){var g=function(i){return $(i).value.trim()},a=function(p,v){var o={kop:g(p+'k'),tekst:g(p+'t')};if(v&&g(p+'v'))o.vert=g(p+'v');return o};
+  var E={leeg:$('kleeg').checked,weer:{t:g('kwt'),x:g('kwx')},wet:g('kwet'),main:[a('k1'),a('k2',1)],kort:$('kkort').value.split('\n').map(function(x){return x.trim()}).filter(Boolean),bottom:[a('k3'),a('k4')]};
+  var m=$('km');m.style.display='';m.textContent='Opslaan…';PHT.saveKrant(String(kday),E).then(function(){D.krant[kday]=E;m.textContent='Opgeslagen ✓'}).catch(function(){m.textContent='Opslaan mislukt'})}
+$('kd').onclick=function(e){if(e.target.dataset.d){kday=+e.target.dataset.d;krant()}};
+/* ---- data + login ---- */
+PHT.onData(function(d){D=d;list();ban();var a=document.activeElement;if(tab==='wed'&&!(a&&$('wed').contains(a)&&/INPUT|SELECT/.test(a.tagName)))wed()});
+PHT.onUser(function(u){$('login').style.display=u?'none':'block';$('tabs').style.display=u?'flex':'none';document.querySelectorAll('.pg').forEach(function(p){p.style.visibility=u?'':'hidden'});$('who').style.display=u?'':'none';$('who').textContent=u?u.email:'';$('out').style.display=u&&!PHT.demo?'':'none'});
+$('go').onclick=function(){$('err').textContent='';PHT.login($('em').value.trim(),$('pw').value).catch(function(){$('err').textContent='Inloggen mislukt. Controleer je e-mailadres en wachtwoord.'})};
+$('pw').onkeydown=function(e){if(e.key==='Enter')$('go').click()};$('out').onclick=function(){PHT.logout()};
+list();ban();
+})();
+</script></body></html>
