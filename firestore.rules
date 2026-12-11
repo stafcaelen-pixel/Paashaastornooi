@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Vul hier de e-mailadressen van de leiding in die mogen invoeren en beheren.
+    function leiding() {
+      return request.auth != null
+        && request.auth.token.email in ['VUL-HIER-EMAIL-1@gmail.com', 'VUL-HIER-EMAIL-2@gmail.com'];
+    }
+    match /pht/stand {
+      allow read: if true;
+      allow write: if leiding();
+      match /log/{id} {
+        allow read, write: if leiding();
+      }
+    }
+    // Penaltyspel: iedereen mag de top 10 lezen en een score toevoegen (met controle), enkel de leiding mag wissen.
+    match /penalty/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['n','g','p','t'])
+        && request.resource.data.n is string && request.resource.data.n.size() >= 1 && request.resource.data.n.size() <= 20
+        && request.resource.data.g is int && request.resource.data.g >= 1 && request.resource.data.g <= 200
+        && request.resource.data.p is int && request.resource.data.p >= 1 && request.resource.data.p <= 250
+        && request.resource.data.t == request.time;
+      allow update: if false;
+      allow delete: if leiding();
+    }
+    match /pht/data {
+      allow read: if true;
+      allow write: if leiding();
+    }
+  }
+}
