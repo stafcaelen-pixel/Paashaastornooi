@@ -12,11 +12,32 @@ P.merge=function(doc){var D=C.defaults||{},d=doc||{},m={},kr={};
   Object.keys(D.krant||{}).forEach(function(k){kr[k]=D.krant[k]});Object.keys(d.krant||{}).forEach(function(k){kr[k]=d.krant[k]});
   return {teams:d.teams||D.teams||[],m:m,krant:kr}};
 P.matchList=function(D){var N={};D.teams.forEach(function(t){N[t.id]=t.n});
-  return Object.keys(D.m).map(function(id){var x=D.m[id];return {id:id,d:x.d,t:x.t,sp:x.sp,pl:x.pl,r:x.r,lbl:x.lbl||'',a:N[x.a]||'',b:N[x.b]||'',ia:x.a||'',ib:x.b||'',sa:x.sa==null?null:x.sa,sb:x.sb==null?null:x.sb}}).sort(function(a,b){return a.d-b.d||(a.t<b.t?-1:a.t>b.t?1:0)||(a.pl-b.pl)})};
+  var L=Object.keys(D.m).map(function(id){var x=D.m[id];return {id:id,d:x.d,t:x.t,sp:x.sp,pl:x.pl,r:x.r,lbl:x.lbl||'',a:N[x.a]||'',b:N[x.b]||'',ia:x.a||'',ib:x.b||'',ra:x.ra||'',rb:x.rb||'',la:'',lb:'',sa:x.sa==null?null:x.sa,sb:x.sb==null?null:x.sb}}).sort(function(a,b){return a.d-b.d||(a.t<b.t?-1:a.t>b.t?1:0)||(a.pl-b.pl)});
+  P.resolve(D,L);return L};
+/* Zondag-/maandagpoules (zie foto): V,W,X,Y met telkens 5 ploegen, aangeduid als positie+poule van zaterdag (1A = eerste van poule A) */
+P.SUN={V:['1A','1B','1C','2D','2E'],W:['1D','1E','2A','2B','2C'],X:['3A','3B','3C','4D','4E'],Y:['3D','3E','4A','4B','4C']};
+P.lblRef=function(c){return c.charAt(0)+'e poule '+c.charAt(1)};
+P.isRef=function(x){return /^\d+e poule [A-EV-Y]$/.test(x||'')};
+/* Vult ploegen automatisch in op basis van uitslagen; een ploeg die de leiding zelf kiest (ia/ib) blijft altijd staan */
+P.resolve=function(D,L){var map={};L.codes=map;
+  function fill(){L.forEach(function(m){
+    if(m.ra&&!m.ia){if(map[m.ra]){m.a=map[m.ra];m.la=''}else{m.a='';m.la=P.lblRef(m.ra)}}
+    if(m.rb&&!m.ib){if(map[m.rb]){m.b=map[m.rb];m.lb=''}else{m.b='';m.lb=P.lblRef(m.rb)}}})}
+  var sat=P.poules(D).filter(function(p){return /^Voetbal/.test(p.n)});
+  P.standings(sat,L).forEach(function(p){var l=p.n.split(' ').pop();if(p.rows.length>1&&p.rows.every(function(r){return r.g>=p.rows.length-1}))p.rows.forEach(function(r,i){map[(i+1)+l]=r.n})});
+  fill();
+  P.sunStand(L).forEach(function(p){var k=p.n.split(' ').pop();if(P.SUN[k].every(function(c){return map[c]})&&p.rows.every(function(r){return r.g>=4}))p.rows.forEach(function(r,i){map[(i+1)+k]=r.n})});
+  fill()};
+P.sunStand=function(L){var map=L.codes||{};return P.standings(Object.keys(P.SUN).map(function(k){return {n:'Poule '+k,t:P.SUN[k].map(function(c){return map[c]||P.lblRef(c)})}}),L)};
+/* Eindrangschikking uit de plaatsingswedstrijden (plek 1-2, 3-4 ... 19-20) */
+P.finalRank=function(L){var rows=[],pend=0;L.forEach(function(m){var q=/plek (\d+)-(\d+)/.exec(m.lbl||'');if(!q||m.d!==3)return;var played=m.a&&m.b&&m.sa!=null&&m.sb!=null&&m.sa!==''&&m.sb!=='';
+  if(!played||+m.sa===+m.sb){pend++;return}var w=+m.sa>+m.sb;rows.push({p:+q[1],n:w?m.a:m.b});rows.push({p:+q[2],n:w?m.b:m.a})});
+  rows.sort(function(a,b){return a.p-b.p});return {rows:rows,pending:pend}};
 P.poules=function(D){var g={};D.teams.forEach(function(t){if(t.v&&t.pv)(g['Voetbal poule '+t.pv]=g['Voetbal poule '+t.pv]||[]).push(t.n);if(t.b&&t.pb)(g['Volleybal poule '+t.pb]=g['Volleybal poule '+t.pb]||[]).push(t.n)});
   return Object.keys(g).sort().map(function(k){return {n:k,t:g[k]}})};
+P.noRankDays=[]; /* dagen (1=zaterdag, 2=zondag, 3=maandag) waarvan de uitslagen NIET meetellen in een stand */
 P.standings=function(poules,ml){return poules.map(function(p){var sp=/^Volley/.test(p.n)?'Volleybal':'Voetbal',R={};p.t.forEach(function(n){R[n]={n:n,g:0,w:0,gl:0,v:0,vo:0,te:0,pt:0}});
-  ml.forEach(function(m){if(m.sp!==sp||!R[m.a]||!R[m.b]||m.sa==null||m.sb==null||m.sa===''||m.sb==='')return;var a=R[m.a],b=R[m.b],x=+m.sa,y=+m.sb;a.g++;b.g++;a.vo+=x;a.te+=y;b.vo+=y;b.te+=x;
+  ml.forEach(function(m){if(P.noRankDays.indexOf(+m.d)>-1)return;if(m.sp!==sp||!R[m.a]||!R[m.b]||m.sa==null||m.sb==null||m.sa===''||m.sb==='')return;var a=R[m.a],b=R[m.b],x=+m.sa,y=+m.sb;a.g++;b.g++;a.vo+=x;a.te+=y;b.vo+=y;b.te+=x;
     if(x>y){a.w++;a.pt+=3;b.v++}else if(x<y){b.w++;b.pt+=3;a.v++}else{a.gl++;b.gl++;a.pt++;b.pt++}});
   return {n:p.n,rows:Object.keys(R).map(function(k){return R[k]}).sort(function(a,b){return b.pt-a.pt||(b.vo-b.te)-(a.vo-a.te)||b.vo-a.vo||(a.n<b.n?-1:1)})}})};
 P.penClean=function(l){var seen={};return (l||[]).slice().sort(function(a,b){return (b.g+b.p)-(a.g+a.p)||(a.t||0)-(b.t||0)}).filter(function(x){var k=String(x.n).toLowerCase().trim();if(seen[k])return false;seen[k]=1;return true}).slice(0,10)};

@@ -1,6 +1,5 @@
 <!doctype html>
-<html lang="nl" data-theme="dark" style="color-scheme: dark;"><link rel="apple-touch-icon" href="app-icoon.png">
-  <link rel="icon" type="image/png" href="app-icoon.png"><head>
+<html lang="nl" data-theme="dark" style="color-scheme: dark;"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Paashaastornooi</title>
@@ -78,7 +77,7 @@ main{max-width:720px;margin:0 auto;padding:4px 14px 120px}
 .gn{font-family:'Krona One','Arial Black',system-ui,sans-serif;font-size:1.05rem}
 .gp b{font-size:2.2rem;color:var(--acc)}
 .rec{color:var(--acc);font-weight:800}
-.ref{font-size:.78rem;color:var(--mut)}.idet summary{cursor:pointer;list-style:none}.idet summary::-webkit-details-marker{display:none}.idet summary::after{content:'▾';float:right;color:var(--mut)}.idet[open] summary::after{content:'▴'}.idet .idb{margin-top:8px;font-size:.92rem;line-height:1.45}.idet ul{margin:0;padding-left:18px}
+.ref{font-size:.78rem;color:var(--mut)}.dimn{color:var(--mut);font-style:italic}.idet summary{cursor:pointer;list-style:none}.idet summary::-webkit-details-marker{display:none}.idet summary::after{content:'▾';float:right;color:var(--mut)}.idet[open] summary::after{content:'▴'}.idet .idb{margin-top:8px;font-size:.92rem;line-height:1.45}.idet ul{margin:0;padding-left:18px}
 .row{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
 .row:first-child{border-top:0}
 .pos{font-weight:700;color:var(--mut);text-align:center}
@@ -150,7 +149,7 @@ summary{cursor:pointer;font-weight:700}
 <script src="config.js"></script><script src="store.js"></script>
 <script>
 (function(){
-var S=JSON.parse(document.getElementById('data').textContent);
+var S=JSON.parse(document.getElementById('data').textContent);try{if(window.PHT&&PHT.merge){var D0=PHT.merge({});S.matches=PHT.matchList(D0);S.poules=PHT.poules(D0)}}catch(e){}
 S.record=S.record||3000;
 var app=document.getElementById('app'),nav=document.getElementById('nav'),st=document.getElementById('st');
 var admin=false,artifact=null;
@@ -196,10 +195,10 @@ function mrow(m,wt,tm){var v=m.sp==='Volleybal',k=(tm||'').toLowerCase();
 var ok=!(m.sa===null||m.sa===''||m.sa===undefined);
 var side=function(x,cls){if(!x)return '<div class="ft '+cls+'"></div>';var me=k&&String(x).toLowerCase()===k;var nm='<span class="nm">'+esc(x)+'</span>';
 return cls==='h'?'<div class="ft h'+(me?' me':'')+'">'+star(x)+nm+'</div>':'<div class="ft a'+(me?' me':'')+'">'+nm+star(x)+'</div>'};
-var left=m.a?side(m.a,'h'):'<div class="ft h dim"><span class="nm">'+esc(m.lbl||'Ploegen volgen')+'</span></div>';
+var left=m.a?side(m.a,'h'):'<div class="ft h dim"><span class="nm">'+esc(m.la||m.lbl||'Ploegen volgen')+'</span></div>';
 var mid=ok?'<div class="fc2 sc">'+esc(m.sa)+' - '+esc(m.sb)+'</div>':'<div class="fc2">vs</div>';
-var info=(wt?DAYS[m.d-1]+' · ':'')+(v?'🏐':'⚽')+(m.pl?' Plein '+esc(m.pl):'');
-return '<div class="fr">'+(m.r?'<div class="fsc">'+WH+' '+esc(m.r)+'</div>':'')+left+mid+(m.a&&m.b?side(m.b,'a'):'<div class="ft a"></div>')+'<div class="fx">'+info+'</div></div>'}
+var info=(wt?DAYS[m.d-1]+' · ':'')+(v?'🏐':'⚽')+(m.pl?' Plein '+esc(m.pl):'')+(m.lbl&&(m.a&&m.b||m.la||m.lb)&&m.d>1?' · '+esc(m.lbl):'');
+return '<div class="fr">'+(m.r?'<div class="fsc">'+WH+' '+esc(m.r)+'</div>':'')+left+mid+(m.b?side(m.b,'a'):(m.lb?'<div class="ft a dim"><span class="nm">'+esc(m.lb)+'</span></div>':'<div class="ft a"></div>'))+'<div class="fx">'+info+'</div></div>'}
 function ftabs(day){var on=day<=3?0:day===4?1:2;return '<div class="subt">'+[['wedstrijden','Schema'],['wedstrijden-4','Poules'],['wedstrijden-5','Rangschikking']].map(function(o,i){return '<a href="#'+o[0]+'" class="'+(i===on?'on':'')+'">'+o[1]+'</a>'}).join('')+'</div>'}
 function spchips(day,sp){return '<div class="chips">'+[['v','⚽ Voetbal'],['b','🏐 Volleybal']].map(function(o){return '<a href="#wedstrijden-'+day+'-'+o[0]+'" class="'+(o[0]===sp?'on':'')+'">'+o[1]+'</a>'}).join('')+'</div>'}
 function teamView(){var t=myTeam,k=t.toLowerCase();
@@ -218,10 +217,14 @@ h+=spchips(day,FB?'v':'b');
 var P=(PHT.standings(S.poules||[],S.matches)||[]).filter(function(p){return (/^Volley/.test(p.n)?'Volleybal':'Voetbal')===spn});
 if(day===4){
 P.sort(function(a,b){var fa=a.rows.some(function(r){return isFav(r.n)})?0:1,fb=b.rows.some(function(r){return isFav(r.n)})?0:1;return fa-fb});
-h+=P.map(function(p){return '<div class="card tw"><h2 style="margin:0 0 6px">'+esc(p.n)+'</h2><table class="stt"><tr><th></th><th>Ploeg</th><th>G</th><th>W</th><th>GL</th><th>V</th><th>+/-</th><th>Ptn</th></tr>'+p.rows.map(function(r,i){return '<tr'+(isFav(r.n)?' class="fv"':'')+'><td>'+(i+1)+'</td><td>'+star(r.n)+' '+esc(r.n)+'</td><td>'+r.g+'</td><td>'+r.w+'</td><td>'+r.gl+'</td><td>'+r.v+'</td><td>'+(r.vo-r.te)+'</td><td><b>'+r.pt+'</b></td></tr>'}).join('')+'</table></div>'}).join('')+'<div class="ref" style="margin:6px 4px">G gespeeld · W gewonnen · GL gelijk · V verloren · +/- doelsaldo · Ptn punten (3 per winst, 1 per gelijkspel)</div>';return h}
+var rowsH=function(p){return '<div class="card tw"><h2 style="margin:0 0 6px">'+esc(p.n)+'</h2><table class="stt"><tr><th></th><th>Ploeg</th><th>G</th><th>W</th><th>GL</th><th>V</th><th>+/-</th><th>Ptn</th></tr>'+p.rows.map(function(r,i){return '<tr'+(isFav(r.n)?' class="fv"':'')+'><td>'+(i+1)+'</td><td>'+(PHT.isRef(r.n)?'<span class="dimn">'+esc(r.n)+'</span>':star(r.n)+' '+esc(r.n))+'</td><td>'+r.g+'</td><td>'+r.w+'</td><td>'+r.gl+'</td><td>'+r.v+'</td><td>'+(r.vo-r.te)+'</td><td><b>'+r.pt+'</b></td></tr>'}).join('')+'</table></div>'};
+h+=P.map(rowsH).join('');
+if(FB){var SP=PHT.sunStand(S.matches);h+='<h2 style="margin-top:14px">Zondag en maandag</h2><div class="ref" style="margin:0 4px 8px">Na de poules van zaterdag spelen 4 nieuwe poules van 5 ploegen. De ploegen worden vanzelf ingevuld zodra de uitslagen van zaterdag binnen zijn.</div>'+SP.map(rowsH).join('')}
+h+='<div class="ref" style="margin:6px 4px">G gespeeld · W gewonnen · GL gelijk · V verloren · +/- doelsaldo · Ptn punten (3 per winst, 1 per gelijkspel)</div>';return h}
+if(FB){var FR=PHT.finalRank(S.matches);if(FR.rows.length)h+='<div class="card tw"><h2 style="margin:0 0 6px">Eindrangschikking</h2><table class="rk"><tr><th>#</th><th class="n" style="text-align:left">Ploeg</th></tr>'+FR.rows.map(function(r){return '<tr'+(isFav(r.n)?' class="fv"':'')+'><td>'+r.p+'</td><td class="n">'+star(r.n)+' '+esc(r.n)+'</td></tr>'}).join('')+'</table></div>'+(FR.pending?'<div class="ref" style="margin:6px 4px">Nog '+FR.pending+' plaatsingswedstrijd(en) te spelen of nog niet beslist.</div>':'')}
 var all=[];P.forEach(function(p){p.rows.forEach(function(r){all.push(r)})});
 all.sort(function(a,b){return b.pt-a.pt||(b.vo-b.te)-(a.vo-a.te)||b.vo-a.vo||(a.n<b.n?-1:1)});
-h+='<div class="card tw"><h2 style="margin:0 0 6px">Rangschikking '+spn.toLowerCase()+'</h2><table class="rk"><tr><th>#</th><th class="n" style="text-align:left">Ploeg</th><th>G</th><th>+/-</th><th>Ptn</th></tr>'+all.map(function(r,i){return '<tr'+(isFav(r.n)?' class="fv"':'')+'><td>'+(i+1)+'</td><td class="n">'+star(r.n)+' '+esc(r.n)+'</td><td>'+r.g+'</td><td>'+(r.vo-r.te>0?'+':'')+(r.vo-r.te)+'</td><td><b>'+r.pt+'</b></td></tr>'}).join('')+'</table></div><div class="ref" style="margin:6px 4px">Alle ploegen samen, op basis van punten (3 per winst, 1 per gelijkspel) en daarna doelsaldo. G = gespeeld.</div>';
+h+='<div class="card tw"><h2 style="margin:0 0 6px">'+(FB?'Na de poules van zaterdag':'Rangschikking '+spn.toLowerCase())+'</h2><table class="rk"><tr><th>#</th><th class="n" style="text-align:left">Ploeg</th><th>G</th><th>+/-</th><th>Ptn</th></tr>'+all.map(function(r,i){return '<tr'+(isFav(r.n)?' class="fv"':'')+'><td>'+(i+1)+'</td><td class="n">'+star(r.n)+' '+esc(r.n)+'</td><td>'+r.g+'</td><td>'+(r.vo-r.te>0?'+':'')+(r.vo-r.te)+'</td><td><b>'+r.pt+'</b></td></tr>'}).join('')+'</table></div><div class="ref" style="margin:6px 4px">Alle ploegen samen, op basis van punten (3 per winst, 1 per gelijkspel) en daarna doelsaldo. G = gespeeld.</div>';
 return h}
 h+='<div class="chips c4">'+[1,2,3].map(function(d){return '<a href="#wedstrijden-'+d+(sp?'-'+sp:'')+'" class="'+(d===day?'on':'')+'">'+DAYS[d-1]+'</a>'}).join('')+'</div>';
 h+='<div class="chips">'+[['','Alles'],['v','⚽ Voetbal'],['b','🏐 Volleybal']].map(function(o){return '<a href="#wedstrijden-'+day+(o[0]?'-'+o[0]:'')+'" class="'+(o[0]===sp?'on':'')+'">'+o[1]+'</a>'}).join('')+'</div>';
@@ -299,14 +302,14 @@ function penBuild(){
   '<p class="psub">Adje, vinger op het doel, loslaten is trappen. Eén misser en het is gedaan.</p>'+
   '<div class="pboard"><div class="pst"><b id="psG">0</b><span>goals</span></div><div class="pst"><b id="psP">0</b><span>adjes</span></div><div class="pst tot"><b id="psS">0</b><span>score</span></div></div>'+
   '<div class="pfield"><canvas id="pcv" aria-label="Speelveld met doel, keeper, bos en nadarhekken"></canvas>'+
-  '<div class="pov" id="povStart"><h2>Klaar voor de stip?</h2><p>Zet eerst een adje. Hou dan je vinger of muis op het doel: het vizier zwalpt rond je vinger. Laat los om te trappen.</p><input id="pnm" class="pnm" maxlength="20" placeholder="Jouw naam" autocomplete="nickname" aria-label="Jouw naam"><button id="pbStart">Naar de stip</button></div>'+
+  '<div class="pov" id="povStart"><h2>Klaar voor de stip?</h2><p>Zet eerst een adje. Hou dan je vinger of muis op het doel: het vizier zwalpt rond je vinger. Laat los om te trappen.</p><input id="pnm" class="pnm" maxlength="20" placeholder="Jouw naam" autocomplete="nickname" aria-label="Jouw naam"><button id="pbStart">Naar de stip</button><div class="ptop" id="ptop0" style="margin-top:14px"></div></div>'+
   '<div class="pov pend" id="povEnd" hidden><h2 id="pendH">Afgevoerd!</h2><p id="pendTxt"></p><div class="ptop" id="ptop"></div><button id="pbAgain">Opnieuw</button></div></div>'+
   '<button class="pkick" id="pbKick" disabled>Trap!</button>'+
   '<p class="phelp">Na elke 6e trap vliegt er een ❤️ rond in het doel: raak je dat, dan verdien je een extra leven. Mis of word je gepakt, dan gebruik je dat leven en mag je gewoon nog eens trappen. Na elke goal: adje, het vizier wordt wilder, de keeper beter en het veld drukker. Na 3 goals verschijnt een bewegend bonusdoel: raak je het midden, dan telt het dubbel (de keeper kan er niet bij), maar je moet twee adjes zetten. Op een gsm staat het vizier net boven je vinger.</p>'+
   '<button type="button" class="penback pb2">← Terug naar de website</button></div>';
   document.body.appendChild(ov);
   PEN={el:btn,ov:ov,inited:false,run:function(){}};ov.open=false;
-  function show(){ov.hidden=false;ov.open=true;document.body.style.overflow='hidden';ov.scrollTop=0;if(!PEN.inited){PEN.inited=true;penInit(ov)}PEN.run()}
+  function show(){ov.hidden=false;ov.open=true;document.body.style.overflow='hidden';ov.scrollTop=0;if(!PEN.inited){PEN.inited=true;penInit(ov)}PEN.run();if(PEN.top0)PEN.top0()}
   function hide(){ov.open=false;ov.hidden=true;document.body.style.overflow=''}
   btn.querySelector('.penbtn').addEventListener('click',show);
   ov.querySelectorAll('.penback').forEach(function(x){x.addEventListener('click',hide)});
@@ -836,6 +839,8 @@ $('pbStart').addEventListener('click',function(){var i=$('pnm'),nm=i.value.trim(
 $('pnm').addEventListener('input',function(){this.classList.remove('bad')});
 $('pnm').addEventListener('keydown',function(e){if(e.key==='Enter')$('pbStart').click()});
 $('pbAgain').addEventListener('click',start);
+  PEN.top0=function(){const el=$('ptop0'),P=window.PHT;if(!el||!P||!P.penTop)return;P.penTop().then(l=>{el.innerHTML='<h3>🏆 Top 10</h3>'+(l.length?l.map((x,i)=>'<div><i>'+(i+1)+'</i><span>'+String(x.n).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</span><b>'+(x.g+x.p)+'</b></div>').join(''):'<div><span>Nog geen scores. Wees de eerste!</span></div>')}).catch(()=>{})};
+  PEN.top0();
 ui();
 }
 
