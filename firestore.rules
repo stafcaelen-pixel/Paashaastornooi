@@ -4,7 +4,7 @@ service cloud.firestore {
     // Vul hier de e-mailadressen van de leiding in die mogen invoeren en beheren.
     function leiding() {
       return request.auth != null
-        && request.auth.token.email in ['VUL-HIER-EMAIL-1@gmail.com', 'VUL-HIER-EMAIL-2@gmail.com'];
+        && request.auth.token.email in ['staf.caelen@gmail.com', 'staf.caelen@gmail.com'];
     }
     match /pht/stand {
       allow read: if true;
