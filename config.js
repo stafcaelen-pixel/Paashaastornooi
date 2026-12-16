@@ -2,10 +2,10 @@
    Zolang hier "PLAK_HIER" staat, draait alles in DEMO-modus op dit toestel. */
 window.PHT_CONFIG = {
   firebase: {
-    apiKey: "PLAK_HIER",
-    authDomain: "PLAK_HIER",
-    projectId: "PLAK_HIER",
-    appId: "PLAK_HIER"
+    apiKey: "AIzaSyCAhhYE2_FgRKdlIpHkp1yoaKNTmUnv_G4",
+    authDomain: "paashaastornooi-104a6.firebaseapp.com",
+    projectId: "paashaastornooi-104a6",
+    appId: "1:802698740865:web:92529d83abc1db4a2a3980"
   },
   record: 1234,
   recordTeam: "OL SGC",
