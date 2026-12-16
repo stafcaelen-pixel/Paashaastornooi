@@ -1,0 +1,66 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Handleiding · Paashaastornooi zuipbeker</title>
+<style>body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:760px;margin:0 auto;padding:24px 18px 60px;line-height:1.55;color:#1c1a16}h1{color:#c75d00}h2{margin-top:34px;border-bottom:2px solid #f77f1c;padding-bottom:4px}code{background:#f1ece0;padding:1px 6px;border-radius:4px}.box{background:#fff4e6;border-left:4px solid #f77f1c;padding:10px 14px;border-radius:6px;margin:14px 0}li{margin:5px 0}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}</style></head><body>
+<h1>Zuipbeker online zetten</h1>
+<p>Met deze handleiding zet je de stand van de zuipbeker online. De leiding voert in op een invoerscherm, de tv toont de beker en de bezoekers zien de stand op de website. Reken op ongeveer een uur. De schermen en knoppen van Firebase en Netlify kunnen er iets anders uitzien dan hier beschreven, want ik heb ze niet zelf kunnen proberen.</p>
+<div class="box"><b>Wat zit er in de map?</b><br><code>index.html</code> de website voor bezoekers · <code>invoer.html</code> het beheerscherm (pinten, wedstrijden en krant) · <code>tv.html</code> het tv-scherm · <code>config.js</code> je instellingen · <code>store.js</code> de koppeling met Firebase (niet aanpassen) · <code>firestore.rules</code> de beveiliging.<br>Zolang in <code>config.js</code> overal <code>PLAK_HIER</code> staat, werkt alles in <b>demo-modus</b>: je kunt alles uitproberen, maar enkel op hetzelfde toestel en in dezelfde browser.</div>
+
+<h2>Stap 1 · Firebase-project maken</h2>
+<ol><li>Ga naar <b>console.firebase.google.com</b> en log in met jullie Google-account.</li>
+<li>Klik op <b>Project toevoegen</b> (Add project), geef een naam zoals <code>paashaastornooi</code>, zet Google Analytics <b>uit</b> en klik op Project maken.</li></ol>
+
+<h2>Stap 2 · De web-app registreren</h2>
+<ol><li>Klik in het projectoverzicht op het icoon <b>&lt;/&gt;</b> (Web).</li>
+<li>Geef een naam en klik op Registreren. Kies <b>niet</b> voor Firebase Hosting.</li>
+<li>Je ziet een stuk code met <code>firebaseConfig</code>. Kopieer de vier waarden <code>apiKey</code>, <code>authDomain</code>, <code>projectId</code> en <code>appId</code> naar <code>config.js</code>, in de plaats van <code>PLAK_HIER</code> (tussen de aanhalingstekens laten staan). Bewaar het bestand.</li></ol>
+
+<h2>Stap 3 · De database aanmaken</h2>
+<ol><li>Kies links <b>Build → Firestore Database</b> en klik op Database maken.</li>
+<li>Kies een locatie in Europa (bijvoorbeeld <code>europe-west1</code> of <code>eur3</code>) en start in <b>productiemodus</b>.</li></ol>
+
+<h2>Stap 4 · De beveiliging instellen</h2>
+<ol><li>Open in Firestore het tabblad <b>Regels</b> (Rules).</li>
+<li>Vervang alles door de inhoud van <code>firestore.rules</code>. Vervang daarin <code>VUL-HIER-EMAIL-1@gmail.com</code> en <code>VUL-HIER-EMAIL-2@gmail.com</code> door de e-mailadressen van de leiding die mag invoeren (voeg er meer toe als je wil).</li>
+<li>Klik op <b>Publiceren</b>. Iedereen mag de stand en de gegevens lezen, maar alleen die e-mailadressen kunnen iets aanpassen.</li></ol>
+
+<h2>Stap 5 · Logins voor de leiding</h2>
+<ol><li>Kies <b>Build → Authentication</b> en klik op Aan de slag.</li>
+<li>Zet bij <b>Aanmeldmethode</b> de optie <b>E-mail/wachtwoord</b> aan.</li>
+<li>Open het tabblad <b>Gebruikers</b> en klik op Gebruiker toevoegen. Maak voor elke tapper een account met exact dezelfde e-mailadressen als in stap 4 en kies een wachtwoord.</li></ol>
+
+<h2>Stap 6 · De website online zetten</h2>
+<ol><li>Maak een gratis account bij <b>netlify.com</b> (controleer zelf even de voorwaarden van het gratis plan).</li>
+<li>Zoek de optie om een site <b>handmatig te uploaden</b> (<i>Netlify Drop</i>, via <code>app.netlify.com/drop</code>). Sleep de hele map met alle bestanden erin.</li>
+<li>Je krijgt een adres. Je kunt de naam later aanpassen in de site-instellingen.</li>
+<li>Voeg dat adres toe in Firebase: <b>Authentication → Instellingen → Geautoriseerde domeinen → Domein toevoegen</b>, zonder <code>https://</code>. Dit is nodig om in te loggen.</li></ol>
+<div class="box">Als je later iets aan de site laat aanpassen (de krant, de planning, de prijzen), krijg je van mij een nieuwe map. Zet de bestanden daarvan in dezelfde GitHub-map (of sleep ze opnieuw naar Netlify als je dat gebruikt), dan wordt de site vervangen. <b>Let op:</b> in de nieuwe <code>config.js</code> staat <code>PLAK_HIER</code>. Kopieer daarom je eigen Firebase-gegevens (het blok <code>firebase</code>) uit je huidige <code>config.js</code> terug, anders draait alles opnieuw in demo-modus.</div>
+
+<h2>Stap 7 · Alles testen (doe dit zeker vóór het event)</h2>
+<ol><li>Open <code>jouwadres/invoer.html</code>, log in, kies een ploeg en sla een paar pinten op.</li>
+<li>Open <code>jouwadres/tv.html</code> in een tweede venster. De beker moet meteen meebewegen.</li>
+<li>Open <code>jouwadres</code> op een gsm via mobiele data. De stand verschijnt binnen een minuut.</li>
+<li>Test ook: een aantal intypen, <b>−1</b> en <b>−5</b>, <b>ongedaan maken</b>, en internet even uitzetten en weer aanzetten.</li>
+<li>Zet de stand na het testen weer op nul: ga in Firebase naar <b>Firestore Database → Gegevens</b>, open <code>pht</code> en verwijder het document <code>stand</code>. Verwijder ook de verzameling <code>log</code> daaronder als je de testinvoer wilt wissen. Deze knop is bewust uit het beheerscherm gehaald, zodat niemand de stand per ongeluk kan wissen.</li></ol>
+
+<h2>Het beheerscherm gebruiken</h2>
+<p>Open <code>jouwadres/invoer.html</code> en log in. Bovenaan staan drie tabbladen. Alles wat je daar opslaat, verschijnt binnen ongeveer twee minuten op de website en de tv. Bij pinten gaat het sneller.</p>
+<ul><li><b>Pinten:</b> de ploegen staan onder elkaar gerangschikt op pinten, met de plaats ervoor. Kies een ploeg, tik of typ het aantal en druk op <b>Opslaan</b>.</li>
+<li><b>Wedstrijden:</b> dezelfde opmaak als op de website: Schema, Poules en Rangschikking. In het Schema kies je de dag en vul je per wedstrijd de score in. Het wordt automatisch bewaard (je ziet een ✓). Bij wedstrijden waar de ploegen nog niet vaststaan (zondag en maandag) kies je eerst de twee ploegen. Uur, plein en scheidsrechter blijven zoals ze zijn. De poules en de rangschikking rekenen zichzelf bij.</li>
+<li><b>Krant:</b> kies de dag. De krant staat er zoals bezoekers ze zien: klik gewoon op een titel of een tekst en schrijf erin (weer, wetje van de dag, twee hoofdartikels, kort nieuws en twee artikels onderaan). Zet een naam tussen twee sterretjes (<code>**Michiel**</code>) voor een gele markering. Vink <b>Open voor bezoekers</b> aan en sla op om de krant te laten verschijnen. Bezoekers zien alle geopende kranten onder elkaar, de nieuwste bovenaan. Foto's zet ik er voor jullie in, stuur ze me door.</li></ul>
+<div class="box"><b>Tussenstand per poule:</b> de website berekent die zelf uit de scores. Een winst telt voor 3 punten en een gelijkspel voor 1. Daarna telt het doelsaldo en dan het aantal gemaakte doelpunten. Spreek met elkaar af wie welke scores invult. Passen twee mensen tegelijk dezelfde wedstrijd aan, dan wint de laatste.</div>
+<h2>Op het event</h2>
+<ul><li><b>Invoer:</b> kies de ploeg (de balk onder de knoppen toont in grote kleur voor wie je tikt), tik het aantal met de knoppen of typ het in, en druk op <b>Opslaan</b>. Met <b>Snelle modus</b> slaan de knoppen meteen op.</li>
+<li><b>Tv:</b> sluit de tv met hdmi aan, kies in Windows <code>Windows+P</code> → <b>Uitbreiden</b>, sleep het venster van <code>tv.html</code> naar de tv en druk op <code>F11</code> voor volledig scherm.</li>
+<li><b>Internet:</b> neem een 4G-hotspot als reserve. Zonder internet houdt het invoerscherm de invoer bij en stuurt hij die door zodra het internet terug is. Staan invoer en tv op dezelfde laptop, dan blijft de tv ook zonder internet meedraaien.</li>
+<li><b>Fout gemaakt?</b> Gebruik <b>−1</b>, <b>−5</b> of <b>Laatste invoer ongedaan maken</b>. Het lijstje rechts toont de laatste invoer met het uur.</li></ul>
+
+<h2>Wat het kost en de limieten</h2>
+<p>Het gratis Firebase-plan volstaat meestal. Per dag zijn er 20.000 schrijfacties en 50.000 leesacties gratis. Elke tik is twee schrijfacties. Elke bezoeker die de pagina open heeft, leest één keer per minuut. Bij heel veel bezoekers kan de dagelijkse leeslimiet bereikt worden. Dan stopt de stand voor de rest van de dag, ook voor de tv. Wil je dat vermijden, kies dan in Firebase het betalende plan (Blaze) en stel een <b>budgetlimiet met waarschuwing</b> in. Je betaalt dan alleen wat je boven de gratis hoeveelheid gebruikt. Controleer de actuele voorwaarden zelf op firebase.google.com.</p>
+
+<h2>Als iets niet werkt</h2>
+<table><tr><th>Probleem</th><th>Wat je kunt proberen</th></tr>
+<tr><td>Inloggen mislukt</td><td>Controleer het e-mailadres en het wachtwoord, en of het netlify-adres bij de geautoriseerde domeinen staat.</td></tr>
+<tr><td>“Niet opgeslagen: je hebt hier geen toegang toe”</td><td>Het e-mailadres staat niet in de regels (stap 4), of de regels zijn niet gepubliceerd.</td></tr>
+<tr><td>Tv of website toont niets</td><td>Controleer in <code>config.js</code> of alle vier de waarden zijn ingevuld, en of de database en de regels bestaan.</td></tr>
+<tr><td>Alles staat op “Demo-modus”</td><td>In <code>config.js</code> staat nog <code>PLAK_HIER</code>, of je hebt de map nog niet opnieuw geüpload.</td></tr>
+<tr><td>De website toont oude cijfers</td><td>Ververs de pagina. Bezoekers krijgen de stand ongeveer elke minuut.</td></tr></table>
+<p><b>Extra:</b> onderaan het tabblad Pinten staat een klein uitklapbaar penaltyspelletje ("Verveel je? Trap een adje"). Spelers vullen eerst hun naam in; na hun beurt zien ze een gezamenlijke top 10. Belangrijk: <b>plak de nieuwe firestore.rules opnieuw in Firebase (tabblad Regels) en klik op Publiceren</b>, anders kan de top 10 niet opgeslagen worden. Een foute of lelijke score wissen kan in Firebase bij de collectie "penalty".</p></body></html>

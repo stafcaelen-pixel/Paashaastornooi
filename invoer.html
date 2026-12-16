@@ -18,7 +18,7 @@ input,select,textarea{background:var(--dk);color:var(--ink);border:1px solid var
 .t{display:flex;align-items:center;justify-content:space-between;min-height:50px;border-radius:10px;border:3px solid transparent;padding:6px 14px;text-align:left;font-weight:600;font-size:1.02rem}.t span{font-weight:700}.t .rk{font-style:normal;font-weight:800;width:2em;flex:none;opacity:.65}.t .nm{font-style:normal;flex:1;min-width:0}.t.on{border-color:#fff;box-shadow:0 0 0 3px var(--dk)}
 #side{position:sticky;top:12px}#ban{border-radius:14px;padding:14px 16px;min-height:96px;display:flex;flex-direction:column;justify-content:center}#ban small{opacity:.9}#bn{font-size:1.7rem;font-weight:700;line-height:1.1}
 #pend{width:100%;font-size:2.4rem;font-weight:700;text-align:center;padding:8px;border-radius:12px;border:2px solid var(--line);margin:10px 0}
-.row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.row button{min-height:56px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.3rem;font-weight:700}.row button.m{background:#5a1f2e}.row button.p{background:#1f4a3a}
+.row{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.row button{min-height:56px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.3rem;font-weight:700}.row button.m{background:#5a1f2e}.row button.p{background:#1f4a3a}
 #save{width:100%;margin-top:10px;min-height:68px;font-size:1.2rem}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.two button{min-height:46px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink)}
 label.f{display:flex;gap:8px;align-items:center;margin:10px 0}#msg{min-height:1.4em;color:var(--mut);margin:6px 0}#log{font-size:.9rem;color:var(--mut)}#log div{padding:5px 0;border-top:1px solid var(--line);display:flex;gap:8px}#log b{color:var(--ink)}
@@ -68,7 +68,7 @@ table{border-collapse:collapse;width:100%}td,th{padding:5px 6px;text-align:cente
 <div class="pg on" id="pin"><section><input id="q" placeholder="Zoek ploeg…" autocomplete="off"><div id="list"></div></section>
 <section id="side"><div id="ban"><small id="bl">Kies eerst een ploeg</small><div id="bn"></div></div>
 <input id="pend" type="number" step="1" value="0" placeholder="Typ aantal" inputmode="numeric" aria-label="Aantal pinten">
-<div class="row"><button class="m" data-n="-5">-5</button><button class="m" data-n="-1">-1</button><button class="p" data-n="1">+1</button><button class="p" data-n="5">+5</button><button class="p" data-n="10">+10</button></div>
+<div class="row"><button class="m" data-n="-5">-5</button><button class="m" data-n="-1">-1</button><button class="p" data-n="1">+1</button><button class="p" data-n="5">+5</button><button class="p" data-n="10">+10</button><button class="p" data-n="20" title="Volle zuipkaart">+20</button></div>
 <button id="save" class="pri">Opslaan</button><button id="clr" class="sm" style="margin-top:8px">Aantal wissen</button>
 <label class="f"><input type="checkbox" id="fast"> Snelle modus: knoppen slaan meteen op</label><div id="msg"></div><div id="log"></div><div style="margin-top:22px;padding-top:14px;border-top:1px solid var(--line)"><button id="undo" class="sm">↶ Laatste invoer ongedaan maken</button></div>
 </section></div>
